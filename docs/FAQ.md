@@ -19,7 +19,7 @@ tail -f ~/Library/Logs/agent-infuse/music-guard.log
 
 要看具体组件：
 
-- **music-guard、keepopen**：不行。它们是 macOS 的 launchd 定时任务，只用系统自带命令（作者在 macOS 26 上用）。
+- **music-guard、keepopen**：不行。它们是 macOS 的 launchd 定时任务，只用系统自带命令（作者在较新的 macOS 上用）。
 - **danmaku_xml**：可以。Python 3.9+，只用标准库，任何系统都能跑。
 - **mirror_tree**：可以。Python 3.9+，标准库。
 - **rotate_covers**：部分可以。Python 3.11+（`tomllib`）、Pillow、ffmpeg/ffprobe、本机能访问的 Jellyfin；但人脸检测只在 macOS 上有，其它系统需设 `faces.enabled = false`，退化为「挑亮度合适的一帧、从顶部裁」。

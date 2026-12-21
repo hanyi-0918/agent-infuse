@@ -55,7 +55,7 @@
 最快的体验（只装两个最常用的，不需要 Python）：
 
 ```bash
-git clone <本仓库地址> agent-infuse && cd agent-infuse
+git clone https://github.com/hanyi-0918/agent-infuse.git && cd agent-infuse
 ./install.sh --dry-run     # 先看它会做什么
 ./install.sh               # 装 music-guard + keepopen（launchd 定时任务）
 ```
@@ -74,7 +74,7 @@ git clone <本仓库地址> agent-infuse && cd agent-infuse
 
 ![拖进度条时间线](docs/images/seek-timeline.svg)
 
-**原因**（2026-12-03 查实，Infuse 8.5.11）：用鼠标松开进度条的那一刻，Infuse 会**同步**去问系统「音乐」App 现在在不在播放。「音乐」App 经常是被系统在后台悄悄拉起来的，程序坞里看不见，挂了几天后就不怎么回应了。Infuse 在主线程上等这个回答，直到大约 20 秒后超时。键盘快进快退不走这条路，所以不卡。
+**原因**（2026 年 12 月查实，Infuse 8.5 版本）：用鼠标松开进度条的那一刻，Infuse 会**同步**去问系统「音乐」App 现在在不在播放。「音乐」App 经常是被系统在后台悄悄拉起来的，程序坞里看不见，挂了几天后就不怎么回应了。Infuse 在主线程上等这个回答，直到大约 20 秒后超时。键盘快进快退不走这条路，所以不卡。
 
 **自己确认一下**：卡的时候打开「活动监视器」搜「音乐」，退出它，立刻再拖，就不卡了。
 
@@ -172,7 +172,7 @@ open ./preview                     # 看一眼裁得对不对，再去掉 --dry-
 
 | 组件 | 需要 |
 |---|---|
-| music-guard、keepopen | macOS（作者在 macOS 26 上用）、Infuse 8.5.x。只用系统自带命令 |
+| music-guard、keepopen | macOS（作者在较新的 macOS 上用）、Infuse 8.5 版本。只用系统自带命令 |
 | danmaku_xml | Python 3.9+，只用标准库，任何系统都能跑 |
 | rotate_covers | Python 3.11+（`tomllib`）、[Pillow](https://pypi.org/project/Pillow/)、ffmpeg / ffprobe、本机能访问的 Jellyfin；人脸检测需要 macOS + Xcode 命令行工具（`swiftc`） |
 | mirror_tree | Python 3.9+，标准库 |
@@ -226,7 +226,7 @@ Jellyfin API 密钥**不要**写进 `config.toml`，也不会写进 plist。二�
 
 ## ⚠️ 已知限制与未验证
 
-**只在作者的一台机器上用过**：Apple 芯片 Mac、macOS 26、Infuse 8.5.11、本机 Jellyfin 12.4。别的组合没测过。
+**只在作者的一台机器上用过**：一台较新的 Mac，Infuse 8.5 版本，Jellyfin 装在同一台机器上。别的组合没测过。
 
 - **music-guard 是绕开，不是修复**。卡顿是 Infuse 自己的行为；如果你**正在**用「音乐」听歌，同时用鼠标拖 Infuse 的进度条，仍然可能卡。Infuse 以后改了这个行为，脚本就没用了（但也无害）。
 - music-guard 靠 `pmset` 断言判断「音乐」在不在出声。苹果改了 `coreaudiod` 的断言格式，判断就会失效——失效的方向是「以为没在出声」，**可能把正在放歌的「音乐」关掉**。升级系统后建议用 `--dry-run` 对着正在放歌的「音乐」试一次。

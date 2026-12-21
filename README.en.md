@@ -55,7 +55,7 @@ Everything runs on your own Mac — no online scraping, and no fetching code at 
 The quickest way to try it (installs just the two most-used tools, no Python needed):
 
 ```bash
-git clone <this-repo-url> agent-infuse && cd agent-infuse
+git clone https://github.com/hanyi-0918/agent-infuse.git && cd agent-infuse
 ./install.sh --dry-run     # see what it will do first
 ./install.sh               # install music-guard + keepopen (launchd scheduled jobs)
 ```
@@ -74,7 +74,7 @@ The components are independent of each other; install only what you need. The tw
 
 ![Seek timeline](docs/images/seek-timeline.svg)
 
-**Cause** (verified 2026-12-03, Infuse 8.5.11): the moment you release the seek bar with the mouse, Infuse **synchronously** asks the system "Music" app whether it's currently playing. The "Music" app is often launched quietly in the background by the system — invisible in the Dock — and after hanging around for a few days it stops responding. Infuse waits for this answer on its main thread until it times out after about 20 seconds. Keyboard seek (forward/back) doesn't take this path, so it doesn't freeze.
+**Cause** (verified December 2026, Infuse 8.5): the moment you release the seek bar with the mouse, Infuse **synchronously** asks the system "Music" app whether it's currently playing. The "Music" app is often launched quietly in the background by the system — invisible in the Dock — and after hanging around for a few days it stops responding. Infuse waits for this answer on its main thread until it times out after about 20 seconds. Keyboard seek (forward/back) doesn't take this path, so it doesn't freeze.
 
 **Confirm it yourself**: when it freezes, open Activity Monitor, search for "Music", quit it, and scrub again right away — no more freeze.
 
@@ -172,7 +172,7 @@ open ./preview                     # check the crops look right, then drop --dry
 
 | Component | Needs |
 |---|---|
-| music-guard, keepopen | macOS (author runs macOS 26), Infuse 8.5.x. Built-in commands only |
+| music-guard, keepopen | macOS (author runs a recent macOS), Infuse 8.5. Built-in commands only |
 | danmaku_xml | Python 3.9+, standard library only, runs on any system |
 | rotate_covers | Python 3.11+ (`tomllib`), [Pillow](https://pypi.org/project/Pillow/), ffmpeg / ffprobe, a Jellyfin reachable from this machine; face detection needs macOS + Xcode command line tools (`swiftc`) |
 | mirror_tree | Python 3.9+, standard library |
@@ -226,7 +226,7 @@ The Jellyfin API key should **not** go into `config.toml`, and it never goes int
 
 ## ⚠️ Known limitations and untested cases
 
-**Only used on the author's single machine**: Apple Silicon Mac, macOS 26, Infuse 8.5.11, local Jellyfin 12.4. No other combination has been tested.
+**Only used on the author's single machine**: a recent Mac, Infuse 8.5, Jellyfin on the same machine. No other combination has been tested.
 
 - **music-guard is a workaround, not a fix.** The freeze is Infuse's own behavior; if you're **currently** listening to music in "Music" while dragging Infuse's seek bar with the mouse, it can still freeze. If Infuse changes this behavior later, the script becomes useless (but also harmless).
 - music-guard relies on `pmset` assertions to tell whether "Music" is playing audio. If Apple changes the `coreaudiod` assertion format, the detection fails — and it fails toward "thinks it's not playing", which **could close "Music" while it's playing a song**. After a system upgrade, try `--dry-run` against a playing "Music".
