@@ -1,0 +1,9 @@
+config.toml
+/jellyfin-covers/facebox
+__pycache__/
+*.pyc
+.DS_Store
+preview/
+*.log
+.venv/
+.pytest_cache/

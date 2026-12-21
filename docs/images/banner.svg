@@ -1,0 +1,202 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="400" viewBox="0 0 1280 400" font-family="-apple-system, 'PingFang SC', 'Helvetica Neue', sans-serif">
+  <defs>
+    <linearGradient id="bg-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0d1117"/>
+      <stop offset="100%" stop-color="#1c2333"/>
+    </linearGradient>
+
+    <radialGradient id="ambient-blue" cx="20%" cy="22%" r="55%">
+      <stop offset="0%" stop-color="#388bfd" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#388bfd" stop-opacity="0"/>
+    </radialGradient>
+
+    <radialGradient id="ambient-purple" cx="84%" cy="76%" r="50%">
+      <stop offset="0%" stop-color="#8957e5" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#8957e5" stop-opacity="0"/>
+    </radialGradient>
+
+    <linearGradient id="screen-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0e131b"/>
+      <stop offset="55%" stop-color="#131a26"/>
+      <stop offset="100%" stop-color="#182233"/>
+    </linearGradient>
+
+    <linearGradient id="progress-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#1f6feb"/>
+      <stop offset="100%" stop-color="#58a6ff"/>
+    </linearGradient>
+
+    <filter id="window-shadow" x="-10%" y="-10%" width="124%" height="130%">
+      <feOffset dx="0" dy="12" in="SourceAlpha" result="off"/>
+      <feGaussianBlur stdDeviation="16" in="off" result="blur"/>
+      <feColorMatrix type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.45 0" in="blur" result="shadow"/>
+      <feMerge>
+        <feMergeNode in="shadow"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+    <clipPath id="screen-clip">
+      <rect x="682" y="92" width="512" height="202" rx="8"/>
+    </clipPath>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1280" height="400" fill="url(#bg-grad)"/>
+  <rect width="1280" height="400" fill="url(#ambient-blue)"/>
+  <rect width="1280" height="400" fill="url(#ambient-purple)"/>
+
+  <!-- Subtle background grid accents -->
+  <g stroke="#30363d" stroke-width="1" opacity="0.22">
+    <line x1="0" y1="80" x2="1280" y2="80"/>
+    <line x1="0" y1="160" x2="1280" y2="160"/>
+    <line x1="0" y1="240" x2="1280" y2="240"/>
+    <line x1="0" y1="320" x2="1280" y2="320"/>
+    <line x1="160" y1="0" x2="160" y2="400"/>
+    <line x1="320" y1="0" x2="320" y2="400"/>
+    <line x1="480" y1="0" x2="480" y2="400"/>
+    <line x1="640" y1="0" x2="640" y2="400"/>
+    <line x1="800" y1="0" x2="800" y2="400"/>
+    <line x1="960" y1="0" x2="960" y2="400"/>
+    <line x1="1120" y1="0" x2="1120" y2="400"/>
+  </g>
+
+  <!-- Left Content Block -->
+  <g>
+    <!-- Main Title -->
+    <text x="72" y="158" fill="#ffffff" font-size="76" font-weight="700" letter-spacing="-1.5" font-family="-apple-system, 'PingFang SC', 'Helvetica Neue', sans-serif">agent-infuse</text>
+
+    <!-- Subtitle -->
+    <text x="72" y="214" fill="#c9d1d9" font-size="30" font-weight="400" font-family="-apple-system, 'PingFang SC', 'Helvetica Neue', sans-serif">给 Mac 上的 Infuse 补几块短板</text>
+
+    <!-- Feature Pills -->
+    <!-- Blue: 不卡顿 -->
+    <g>
+      <rect x="72" y="256" width="98" height="40" rx="20" fill="#388bfd" fill-opacity="0.14" stroke="#58a6ff" stroke-width="1.5"/>
+      <text x="121" y="282" fill="#79c0ff" font-size="17" font-weight="600" text-anchor="middle" font-family="-apple-system, 'PingFang SC', 'Helvetica Neue', sans-serif">不卡顿</text>
+    </g>
+
+    <!-- Green: 不退出 -->
+    <g>
+      <rect x="184" y="256" width="98" height="40" rx="20" fill="#3fb950" fill-opacity="0.14" stroke="#3fb950" stroke-width="1.5"/>
+      <text x="233" y="282" fill="#56d364" font-size="17" font-weight="600" text-anchor="middle" font-family="-apple-system, 'PingFang SC', 'Helvetica Neue', sans-serif">不退出</text>
+    </g>
+
+    <!-- Orange: 弹幕 -->
+    <g>
+      <rect x="296" y="256" width="82" height="40" rx="20" fill="#f0883e" fill-opacity="0.14" stroke="#f0883e" stroke-width="1.5"/>
+      <text x="337" y="282" fill="#ffa657" font-size="17" font-weight="600" text-anchor="middle" font-family="-apple-system, 'PingFang SC', 'Helvetica Neue', sans-serif">弹幕</text>
+    </g>
+
+    <!-- Purple: 封面轮换 -->
+    <g>
+      <rect x="392" y="256" width="118" height="40" rx="20" fill="#a371f7" fill-opacity="0.14" stroke="#a371f7" stroke-width="1.5"/>
+      <text x="451" y="282" fill="#d2a8ff" font-size="17" font-weight="600" text-anchor="middle" font-family="-apple-system, 'PingFang SC', 'Helvetica Neue', sans-serif">封面轮换</text>
+    </g>
+  </g>
+
+  <!-- Right Abstract Player Window -->
+  <g filter="url(#window-shadow)">
+    <!-- Window Frame -->
+    <rect x="668" y="44" width="540" height="312" rx="14" fill="#21262d" stroke="#30363d" stroke-width="1.5"/>
+
+    <!-- Window Title Bar -->
+    <line x1="668" y1="80" x2="1208" y2="80" stroke="#30363d" stroke-width="1"/>
+    <circle cx="690" cy="62" r="5.5" fill="#ff5f56"/>
+    <circle cx="709" cy="62" r="5.5" fill="#ffbd2e"/>
+    <circle cx="728" cy="62" r="5.5" fill="#27c93f"/>
+    <rect x="888" y="57" width="100" height="10" rx="5" fill="#30363d" opacity="0.75"/>
+
+    <!-- Screen Viewport -->
+    <rect x="682" y="92" width="512" height="202" rx="8" fill="url(#screen-grad)" stroke="#2b313a" stroke-width="1"/>
+
+    <!-- Screen Contents -->
+    <g clip-path="url(#screen-clip)">
+      <!-- Subtle cinematic ambient glow inside viewport -->
+      <ellipse cx="830" cy="240" rx="170" ry="80" fill="#388bfd" opacity="0.06"/>
+      <ellipse cx="1117" cy="165" rx="95" ry="75" fill="#3fb950" opacity="0.06"/>
+
+      <!-- Floating Danmaku Bars (Right to Left, No Text) -->
+      <g>
+        <!-- Row 1 -->
+        <rect x="708" y="110" width="132" height="10" rx="5" fill="#58a6ff" opacity="0.88"/>
+        <rect x="845" y="113" width="26" height="4" rx="2" fill="#58a6ff" opacity="0.26"/>
+        <rect x="894" y="110" width="96" height="10" rx="5" fill="#bc8cff" opacity="0.82"/>
+        <rect x="995" y="113" width="20" height="4" rx="2" fill="#bc8cff" opacity="0.22"/>
+
+        <!-- Row 2 -->
+        <rect x="756" y="134" width="164" height="10" rx="5" fill="#ffa657" opacity="0.88"/>
+        <rect x="925" y="137" width="30" height="4" rx="2" fill="#ffa657" opacity="0.26"/>
+        <rect x="972" y="134" width="56" height="10" rx="5" fill="#c9d1d9" opacity="0.62"/>
+
+        <!-- Row 3 -->
+        <rect x="698" y="158" width="92" height="10" rx="5" fill="#f778ba" opacity="0.82"/>
+        <rect x="795" y="161" width="20" height="4" rx="2" fill="#f778ba" opacity="0.22"/>
+        <rect x="836" y="158" width="146" height="10" rx="5" fill="#56d364" opacity="0.84"/>
+        <rect x="987" y="161" width="28" height="4" rx="2" fill="#56d364" opacity="0.24"/>
+
+        <!-- Row 4 -->
+        <rect x="732" y="182" width="118" height="10" rx="5" fill="#39c5cf" opacity="0.84"/>
+        <rect x="855" y="185" width="24" height="4" rx="2" fill="#39c5cf" opacity="0.24"/>
+        <rect x="898" y="182" width="108" height="10" rx="5" fill="#e3b341" opacity="0.80"/>
+
+        <!-- Row 5 -->
+        <rect x="706" y="206" width="174" height="10" rx="5" fill="#a371f7" opacity="0.78"/>
+        <rect x="885" y="209" width="26" height="4" rx="2" fill="#a371f7" opacity="0.22"/>
+
+        <!-- Row 6 (below face box) -->
+        <rect x="816" y="248" width="144" height="10" rx="5" fill="#79c0ff" opacity="0.78"/>
+        <rect x="965" y="251" width="26" height="4" rx="2" fill="#79c0ff" opacity="0.22"/>
+        <rect x="1014" y="248" width="122" height="10" rx="5" fill="#f0883e" opacity="0.82"/>
+        <rect x="1141" y="251" width="24" height="4" rx="2" fill="#f0883e" opacity="0.24"/>
+
+        <!-- Row 7 -->
+        <rect x="726" y="270" width="108" height="9" rx="4.5" fill="#56d364" opacity="0.62"/>
+        <rect x="930" y="270" width="136" height="9" rx="4.5" fill="#f778ba" opacity="0.68"/>
+      </g>
+
+      <!-- Top-Right Face Detection Box & Minimalist Portrait -->
+      <g>
+        <!-- Green Dashed Detection Box -->
+        <rect x="1058" y="106" width="118" height="118" rx="8" fill="#3fb950" fill-opacity="0.07" stroke="#3fb950" stroke-width="2" stroke-dasharray="7 5"/>
+
+        <!-- Corner Framing Accents -->
+        <path d="M 1058 120 L 1058 112 A 6 6 0 0 1 1064 106 L 1072 106" fill="none" stroke="#56d364" stroke-width="2.5" stroke-linecap="round"/>
+        <path d="M 1162 106 L 1170 106 A 6 6 0 0 1 1176 112 L 1176 120" fill="none" stroke="#56d364" stroke-width="2.5" stroke-linecap="round"/>
+        <path d="M 1058 210 L 1058 218 A 6 6 0 0 0 1064 224 L 1072 224" fill="none" stroke="#56d364" stroke-width="2.5" stroke-linecap="round"/>
+        <path d="M 1162 224 L 1170 224 A 6 6 0 0 0 1176 218 L 1176 210" fill="none" stroke="#56d364" stroke-width="2.5" stroke-linecap="round"/>
+
+        <!-- Minimalist Portrait (Head + Shoulders Arc) -->
+        <circle cx="1117" cy="146" r="19" fill="#e6edf3" fill-opacity="0.12" stroke="#e6edf3" stroke-width="2.4"/>
+        <path d="M 1082 204 C 1082 181, 1098 172, 1117 172 C 1136 172, 1152 181, 1152 204" fill="#e6edf3" fill-opacity="0.10" stroke="#e6edf3" stroke-width="2.4" stroke-linecap="round"/>
+      </g>
+    </g>
+
+    <!-- Bottom Progress Bar Area -->
+    <g>
+      <!-- Minimal Play Icon -->
+      <path d="M 692 318 L 704 325 L 692 332 Z" fill="#8b949e"/>
+
+      <!-- Unplayed Track -->
+      <rect x="720" y="322" width="462" height="6" rx="3" fill="#30363d"/>
+
+      <!-- Played Track (Blue) -->
+      <rect x="720" y="322" width="242" height="6" rx="3" fill="url(#progress-grad)"/>
+
+      <!-- Circular Scrub Thumb -->
+      <circle cx="962" cy="325" r="12" fill="#58a6ff" opacity="0.22"/>
+      <circle cx="962" cy="325" r="7.5" fill="#58a6ff" stroke="#ffffff" stroke-width="2.2"/>
+
+      <!-- Crossed-Out Spinner (Stutter Fixed) Next to Scrub Thumb -->
+      <g>
+        <circle cx="998" cy="325" r="14" fill="#161b22" stroke="#30363d" stroke-width="1.2"/>
+        <!-- Spinner Track & Arc -->
+        <circle cx="998" cy="325" r="7.5" fill="none" stroke="#484f58" stroke-width="2.2"/>
+        <path d="M 998 317.5 A 7.5 7.5 0 1 1 991.5 328.75" fill="none" stroke="#d29922" stroke-width="2.2" stroke-linecap="round"/>
+        <!-- Diagonal Slash Crossing Out Spinner -->
+        <line x1="988.5" y1="315.5" x2="1007.5" y2="334.5" stroke="#161b22" stroke-width="4.4" stroke-linecap="round"/>
+        <line x1="988.5" y1="315.5" x2="1007.5" y2="334.5" stroke="#f85149" stroke-width="2.4" stroke-linecap="round"/>
+      </g>
+    </g>
+  </g>
+</svg>

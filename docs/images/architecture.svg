@@ -1,0 +1,217 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="760" viewBox="0 0 1200 760" font-family="-apple-system, 'PingFang SC', 'Helvetica Neue', sans-serif">
+  <defs>
+    <filter id="card-shadow" x="-4%" y="-4%" width="108%" height="114%">
+      <feDropShadow dx="0" dy="1" stdDeviation="2" flood-color="#1f2328" flood-opacity="0.06"/>
+    </filter>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#0969da"/>
+    </marker>
+    <marker id="arrow-orange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#bc4c00"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#1a7f37"/>
+    </marker>
+    <marker id="arrow-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#8250df"/>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#cf222e"/>
+    </marker>
+  </defs>
+
+  <!-- Background -->
+  <rect x="0" y="0" width="1200" height="760" fill="#ffffff"/>
+
+  <!-- Top Header -->
+  <text x="24" y="42" font-size="22" font-weight="700" fill="#1f2328">agent-infuse 架构总览</text>
+  <text x="1176" y="41" font-size="12" fill="#656d76" text-anchor="end">macOS Infuse 第三方工具集（与 Infuse / Firecore 无关）</text>
+
+  <!-- Three Column Containers -->
+  <!-- Left Column: macOS launchd -->
+  <rect x="24" y="64" width="280" height="650" rx="12" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1"/>
+  <text x="164" y="92" font-size="13" font-weight="600" fill="#57606a" text-anchor="middle">macOS launchd（定时）</text>
+  <line x1="40" y1="104" x2="288" y2="104" stroke="#d8dee4" stroke-width="1"/>
+
+  <!-- Middle Column: 本机 App -->
+  <rect x="462" y="64" width="246" height="650" rx="12" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1"/>
+  <text x="585" y="92" font-size="13" font-weight="600" fill="#57606a" text-anchor="middle">本机 App</text>
+  <line x1="478" y1="104" x2="692" y2="104" stroke="#d8dee4" stroke-width="1"/>
+
+  <!-- Right Column: 媒体来源 -->
+  <rect x="834" y="64" width="342" height="650" rx="12" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1"/>
+  <text x="1005" y="92" font-size="13" font-weight="600" fill="#57606a" text-anchor="middle">媒体来源</text>
+  <line x1="848" y1="104" x2="1162" y2="104" stroke="#d8dee4" stroke-width="1"/>
+
+  <!-- ================= LEFT COLUMN CARDS ================= -->
+
+  <!-- Card L1: music-guard -->
+  <g filter="url(#card-shadow)">
+    <rect x="40" y="128" width="248" height="76" rx="10" fill="#ffffff" stroke="#d0d7de" stroke-width="1"/>
+    <rect x="42" y="138" width="4" height="56" rx="2" fill="#bc4c00"/>
+  </g>
+  <text x="58" y="157" font-size="14" font-weight="700" fill="#1f2328">music-guard</text>
+  <rect x="208" y="142" width="66" height="20" rx="10" fill="#fff1e5" stroke="#bc4c00" stroke-opacity="0.35" stroke-width="1"/>
+  <text x="241" y="156" font-size="11" font-weight="600" fill="#bc4c00" text-anchor="middle">每 5 分钟</text>
+  <text x="58" y="182" font-size="12" fill="#57606a">定时检查 Infuse 与音乐播放状态</text>
+
+  <!-- Dashed line: music-guard -> pmset -->
+  <line x1="164" y1="204" x2="164" y2="244" stroke="#bc4c00" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <circle cx="164" cy="204" r="2.8" fill="#bc4c00"/>
+  <circle cx="164" cy="244" r="2.8" fill="#bc4c00"/>
+  <text x="174" y="228" font-size="11" fill="#656d76">查询状态</text>
+
+  <!-- Small Box L1b: pmset -g assertions -->
+  <rect x="52" y="244" width="224" height="62" rx="8" fill="#ffffff" stroke="#bc4c00" stroke-width="1.2" stroke-dasharray="4 3"/>
+  <text x="164" y="269" font-size="12.5" font-weight="600" fill="#bc4c00" text-anchor="middle">pmset -g assertions</text>
+  <text x="164" y="290" font-size="11.5" fill="#57606a" text-anchor="middle">coreaudiod 音频断言</text>
+
+  <!-- Card L2: keepopen -->
+  <g filter="url(#card-shadow)">
+    <rect x="40" y="454" width="248" height="76" rx="10" fill="#ffffff" stroke="#d0d7de" stroke-width="1"/>
+    <rect x="42" y="464" width="4" height="56" rx="2" fill="#0969da"/>
+  </g>
+  <text x="58" y="483" font-size="14" font-weight="700" fill="#1f2328">keepopen</text>
+  <rect x="210" y="468" width="64" height="20" rx="10" fill="#ddf4ff" stroke="#0969da" stroke-opacity="0.35" stroke-width="1"/>
+  <text x="242" y="482" font-size="11" font-weight="600" fill="#0969da" text-anchor="middle">每天一次</text>
+  <text x="58" y="508" font-size="12" fill="#57606a">保持 Infuse 在后台运行</text>
+
+  <!-- ================= MIDDLE COLUMN CARDS ================= -->
+
+  <!-- Card M1: 音乐 App (small card) -->
+  <g filter="url(#card-shadow)">
+    <rect x="478" y="128" width="214" height="76" rx="10" fill="#ffffff" stroke="#d0d7de" stroke-width="1.2"/>
+  </g>
+  <!-- Small music badge icon -->
+  <rect x="498" y="148" width="32" height="32" rx="8" fill="#fff1e5"/>
+  <circle cx="511" cy="170" r="3.2" fill="#bc4c00"/>
+  <circle cx="521" cy="167.5" r="3.2" fill="#bc4c00"/>
+  <path d="M 514 170 L 514 156 L 524 153.5 L 524 167.5" fill="none" stroke="#bc4c00" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="542" y="162" font-size="15" font-weight="700" fill="#1f2328">音乐 App</text>
+  <text x="542" y="182" font-size="12" fill="#57606a">macOS Music</text>
+
+  <!-- Red dashed arrow: Infuse -> 音乐 App -->
+  <line x1="585" y1="354" x2="585" y2="208" stroke="#cf222e" stroke-width="1.8" stroke-dasharray="5 4" marker-end="url(#arrow-red)"/>
+
+  <!-- Red callout box over the red dashed arrow -->
+  <rect x="474" y="246" width="222" height="68" rx="8" fill="#ffebe9" stroke="#cf222e" stroke-width="1"/>
+  <text x="585" y="266" font-size="11.5" fill="#cf222e" text-anchor="middle">
+    <tspan x="585" y="266">拖进度条时同步询问播放状态；</tspan>
+    <tspan x="585" y="284">音乐 App 不回应</tspan>
+    <tspan x="585" y="303" font-weight="700">→ 卡约 20 秒</tspan>
+  </text>
+
+  <!-- Card M2: Infuse (large card) -->
+  <g filter="url(#card-shadow)">
+    <rect x="478" y="354" width="214" height="224" rx="12" fill="#ffffff" stroke="#0969da" stroke-width="2"/>
+  </g>
+  <!-- Infuse header tint -->
+  <path d="M 480 366 Q 480 356 490 356 L 680 356 Q 690 356 690 366 L 690 426 L 480 426 Z" fill="#ddf4ff"/>
+  <!-- Small play icon -->
+  <rect x="502" y="373" width="34" height="34" rx="9" fill="#0969da"/>
+  <path d="M 515 383 L 527 390 L 515 397 Z" fill="#ffffff"/>
+  <text x="548" y="389" font-size="18" font-weight="700" fill="#0969da">Infuse</text>
+  <text x="548" y="408" font-size="12" fill="#57606a">macOS 视频播放器</text>
+  <line x1="494" y1="426" x2="676" y2="426" stroke="#b6e3ff" stroke-width="1"/>
+
+  <!-- Infuse internal capability items -->
+  <text x="500" y="456" font-size="12" fill="#1f2328">
+    <tspan x="500" y="456">· 播放直连网盘 / NAS / 本地视频</tspan>
+    <tspan x="500" y="484">· 自动加载同名 B 站 XML 弹幕</tspan>
+    <tspan x="500" y="512">· 接入 Jellyfin 媒体库与封面</tspan>
+    <tspan x="500" y="540">· 被关掉后由 keepopen 后台拉起</tspan>
+  </text>
+
+  <!-- ================= RIGHT COLUMN CARDS ================= -->
+
+  <!-- Card R1a: danmaku_xml.py (above source 1) -->
+  <g filter="url(#card-shadow)">
+    <rect x="848" y="120" width="284" height="84" rx="10" fill="#ffffff" stroke="#1a7f37" stroke-opacity="0.5" stroke-width="1.2"/>
+    <rect x="850" y="130" width="4" height="64" rx="2" fill="#1a7f37"/>
+  </g>
+  <text x="866" y="145" font-size="13.5" font-weight="700" fill="#1a7f37">danmaku_xml.py</text>
+  <text x="866" y="167" font-size="12" fill="#1f2328">通用 JSON/CSV → B 站 XML</text>
+  <text x="866" y="188" font-size="11.5" fill="#57606a">密度上限 · 点赞标记 · 校验</text>
+
+  <!-- Arrow: danmaku_xml.py -> 网盘 / NAS / 本地文件夹 -->
+  <line x1="990" y1="204" x2="990" y2="234" stroke="#1a7f37" stroke-width="1.6" marker-end="url(#arrow-green)"/>
+
+  <!-- Card R1: 网盘 / NAS / 本地文件夹 -->
+  <g filter="url(#card-shadow)">
+    <rect x="848" y="238" width="284" height="76" rx="10" fill="#ffffff" stroke="#1a7f37" stroke-width="1.5"/>
+  </g>
+  <rect x="850" y="240" width="280" height="32" rx="8" fill="#dafbe1"/>
+  <rect x="850" y="264" width="280" height="8" fill="#dafbe1"/>
+  <text x="864" y="262" font-size="13.5" font-weight="700" fill="#1f2328">网盘 / NAS / 本地文件夹</text>
+  <text x="864" y="295" font-size="12.5" fill="#1a7f37">视频 + 同名 .xml 弹幕</text>
+
+  <!-- Subtle divider between Source 1 and Source 2 -->
+  <line x1="854" y1="358" x2="1126" y2="358" stroke="#d8dee4" stroke-width="1" stroke-dasharray="4 4"/>
+
+  <!-- Card R2: Jellyfin 服务器 -->
+  <g filter="url(#card-shadow)">
+    <rect x="848" y="402" width="284" height="64" rx="10" fill="#ffffff" stroke="#8250df" stroke-width="1.5"/>
+  </g>
+  <rect x="850" y="404" width="280" height="30" rx="8" fill="#fbefff"/>
+  <rect x="850" y="426" width="280" height="8" fill="#fbefff"/>
+  <text x="864" y="425" font-size="14" font-weight="700" fill="#1f2328">Jellyfin 服务器</text>
+  <text x="864" y="452" font-size="12" fill="#57606a">统一管理媒体库、元数据与封面</text>
+
+  <!-- Arrow: rotate_covers.py -> Jellyfin -->
+  <line x1="990" y1="496" x2="990" y2="470" stroke="#8250df" stroke-width="1.6" marker-end="url(#arrow-purple)"/>
+
+  <!-- Card R2a: rotate_covers.py -->
+  <g filter="url(#card-shadow)">
+    <rect x="848" y="496" width="284" height="92" rx="10" fill="#ffffff" stroke="#8250df" stroke-opacity="0.5" stroke-width="1.2"/>
+    <rect x="850" y="506" width="4" height="72" rx="2" fill="#8250df"/>
+  </g>
+  <text x="866" y="520" font-size="13.5" font-weight="700" fill="#8250df">rotate_covers.py</text>
+  <rect x="1056" y="505" width="64" height="20" rx="10" fill="#fbefff" stroke="#8250df" stroke-opacity="0.35" stroke-width="1"/>
+  <text x="1088" y="519" font-size="11" font-weight="600" fill="#8250df" text-anchor="middle">每天一次</text>
+  <text x="866" y="544" font-size="11.5" fill="#1f2328">
+    <tspan x="866" y="544">ffmpeg 随机截帧 → macOS Vision 找人脸</tspan>
+    <tspan x="866" y="566" fill="#57606a">→ 16:9 裁切保住头 → 上传封面</tspan>
+  </text>
+
+  <!-- Card R2b: 影子目录 -->
+  <g filter="url(#card-shadow)">
+    <rect x="848" y="606" width="284" height="84" rx="10" fill="#ffffff" stroke="#8250df" stroke-opacity="0.5" stroke-width="1.2"/>
+    <rect x="850" y="616" width="4" height="64" rx="2" fill="#8250df"/>
+  </g>
+  <text x="866" y="631" font-size="13.5" font-weight="700" fill="#8250df">影子目录</text>
+  <text x="866" y="653" font-size="12" fill="#1f2328">符号链接镜像</text>
+  <text x="866" y="673" font-size="11.5" fill="#57606a">NTFS 驱动把文件夹报成文件时用</text>
+
+  <!-- Routed Arrow: 影子目录 -> Jellyfin (along right lane inside right column) -->
+  <path d="M 1132 648 L 1152 648 Q 1160 648 1160 640 L 1160 442 Q 1160 434 1152 434 L 1136 434" fill="none" stroke="#8250df" stroke-width="1.6" marker-end="url(#arrow-purple)"/>
+
+  <!-- ================= INTER-COLUMN ARROWS ================= -->
+
+  <!-- Arrow: music-guard -> 音乐 App -->
+  <line x1="288" y1="166" x2="474" y2="166" stroke="#bc4c00" stroke-width="1.8" marker-end="url(#arrow-orange)"/>
+  <text x="383" y="139" font-size="11.5" fill="#bc4c00" text-anchor="middle">
+    <tspan x="383" y="139">Infuse 在跑 且</tspan>
+    <tspan x="383" y="155">音乐没出声</tspan>
+  </text>
+  <text x="383" y="185" font-size="12" font-weight="700" fill="#bc4c00" text-anchor="middle">→ 关掉</text>
+
+  <!-- Arrow: keepopen -> Infuse -->
+  <line x1="288" y1="492" x2="474" y2="492" stroke="#0969da" stroke-width="1.8" marker-end="url(#arrow-blue)"/>
+  <text x="383" y="481" font-size="11.5" font-weight="600" fill="#0969da" text-anchor="middle">没在跑 →</text>
+  <text x="383" y="511" font-size="11.5" fill="#0969da" text-anchor="middle">open -g -j 后台打开</text>
+
+  <!-- Arrow: 网盘 / NAS / 本地文件夹 -> Infuse -->
+  <path d="M 848 276 L 783 276 Q 771 276 771 288 L 771 368 Q 771 380 759 380 L 696 380" fill="none" stroke="#1a7f37" stroke-width="1.8" marker-end="url(#arrow-green)"/>
+  <rect x="714" y="307" width="114" height="42" rx="6" fill="#ffffff" stroke="#1a7f37" stroke-opacity="0.35" stroke-width="1"/>
+  <text x="771" y="324" font-size="11.5" fill="#1a7f37" text-anchor="middle">
+    <tspan x="771" y="324">自动读取同名</tspan>
+    <tspan x="771" y="341">B 站格式 XML</tspan>
+  </text>
+
+  <!-- Arrow: Jellyfin 服务器 -> Infuse -->
+  <line x1="848" y1="434" x2="696" y2="434" stroke="#8250df" stroke-width="1.8" marker-end="url(#arrow-purple)"/>
+  <text x="771" y="423" font-size="12" font-weight="600" fill="#8250df" text-anchor="middle">媒体库模式</text>
+
+  <!-- ================= FOOTER ================= -->
+  <text x="600" y="742" font-size="12.5" fill="#656d76" text-anchor="middle">全部在本机运行 · 不联网刮削 · 不含任何抓取代码</text>
+</svg>
