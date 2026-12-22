@@ -37,6 +37,7 @@ Everything runs on your own Mac — no online scraping, and no fetching code at 
 - 😫 **Danmaku turns into mush at the best moments.** Twenty comments a second, text stacked on top of each other, nothing legible.
 - 😫 **Jellyfin's auto-generated covers are all black screens and transition frames.** Pick one manually and Infuse crops from the exact center — the person's head is gone.
 - 😫 **You rename the file and Infuse still identifies it as the old title.** Clicking "Update Media Library" doesn't help.
+- 😫 **Your videos live on 115 and Baidu Netdisk, and organizing them is all manual clicking.** Every new download needs renaming episode by episode and filing; finding one file means digging through both drives.
 
 **This repo traces each problem to its root cause, turns the ones solvable by script into scripts, and writes the rest into the [pitfalls log](docs/pitfalls.md) (Chinese).**
 
@@ -51,6 +52,7 @@ Everything runs on your own Mac — no online scraping, and no fetching code at 
 | Danmaku won't show / too dense | Filename, format, control characters; source density too high | [`danmaku_xml.py`](danmaku/danmaku_xml.py): generic JSON/CSV → bilibili XML, with cleaning, density capping, like markers, and validation |
 | Jellyfin covers black, heads cropped | Only one frame grabbed at import; center-crop on display | [`rotate_covers.py`](jellyfin-covers/rotate_covers.py): grab random frames and pick the best, find faces with macOS Vision, crop to 16:9 keeping the head |
 | Jellyfin can't see an NTFS external drive | Third-party NTFS driver reports folders as files | [`mirror_tree.py`](ntfs-mirror/mirror_tree.py): build a symlink shadow directory on the local machine |
+| Videos on 115 / Baidu Netdisk need manual organizing | Infuse only plays; it doesn't search, rename or file things for you | [Cloud-drive notes](docs/cloud-drives.md) (Chinese): QR-login both drives and let Claude search, download and rename to Infuse's rules (docs only, no code) |
 
 The quickest way to try it (installs just the two most-used tools, no Python needed):
 
@@ -216,6 +218,7 @@ The Jellyfin API key should **not** go into `config.toml`, and it never goes int
 ## 🙅 What it doesn't do
 
 - **Fetches nothing.** No scrapers, no calls to any danmaku or movie-metadata platform API, no cookie handling. The danmaku tool only does format conversion; the only network request is rotate_covers talking to your own Jellyfin.
+- **No cloud-drive code.** Connecting 115 and Baidu Netdisk is written up only as [notes](docs/cloud-drives.md) (Chinese). They use third-party open-source tools, and the login credentials stay on your own machine.
 - **Changes none of Infuse's files.** Doesn't read or write its database or preferences, no injection, no cracking. music-guard closes the "Music" app; keepopen just runs `open`.
 - **No online scraping.** Covers come from frames of your own videos, and face detection runs locally.
 - **Doesn't touch your source files.** The shadow directory only creates symlinks; covers are uploaded to Jellyfin, and video files are not changed by a single byte.
@@ -238,6 +241,20 @@ The Jellyfin API key should **not** go into `config.toml`, and it never goes int
 - Face detection is macOS-only; on other systems set `faces.enabled = false`, and it degrades to "pick a frame with suitable brightness and crop from the top".
 - Vision occasionally mistakes non-faces (faces on posters, dolls) for faces, and misses profiles and backs. Grabbing 3–4 frames and picking the best mitigates this but doesn't eliminate it.
 - The "Continue Watching" merging problem (see [pitfalls log](docs/pitfalls.md#4-继续观看把不想要的来源也合并进来2026-11-24-查实11-25-更正) (Chinese)) is **not solved** — there are only workarounds.
+
+---
+
+## ☁️ Letting Claude manage 115 and Baidu Netdisk
+
+The author's videos live on 115 and Baidu Netdisk (two Chinese cloud drives), and Infuse plays them directly. Searching, renaming, filing and downloading back to the Mac are handed to Claude in the terminal. [docs/cloud-drives.md](docs/cloud-drives.md) (Chinese) covers the whole setup:
+
+- **Connecting**: QR-code login for both drives. On 115, pick a login client type you never use, or it will kick your browser or phone session offline.
+- **Making Claude use it**: wrap it as three small commands (`search` / `ls` / `get`) inside a skill. Reading, searching and downloading run directly; deleting, moving and renaming ask first.
+- **Organizing for Infuse**: naming episodes so Infuse doesn't mismatch them, 115 not being able to change file extensions, batch moves being asynchronous.
+- **Infuse scanning cloud drives**: why a scan takes half an hour, and why it can throw away a half-finished scan.
+- **One dated upload test**: the same 1.19 GB file uploaded to 115 and to Baidu.
+
+This repo contains no cloud-drive code. The notes use third-party open-source tools (p115client, BaiduPCS-Go) that go through the drives' web APIs, which carries a risk of account bans.
 
 ---
 
@@ -280,6 +297,7 @@ agent-infuse/
 ├── tests/                          # pytest: cropping, danmaku, shadow directory, script syntax
 └── docs/
     ├── pitfalls.md                 # pitfalls log
+    ├── cloud-drives.md             # notes on letting Claude manage 115 / Baidu Netdisk
     ├── FAQ.md
     ├── make_figures.py             # regenerate the figures with the real code
     └── images/

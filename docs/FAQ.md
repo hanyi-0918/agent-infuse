@@ -128,3 +128,7 @@ rotate_covers 只处理 Jellyfin **能直接读到路径**的视频（即服务�
 
 - 环境变量 `JELLYFIN_API_KEY`（手动运行时方便）；
 - 一个只有你能读的文件（`chmod 600`），在配置里写 `api_key_file = "~/.config/agent-infuse/jellyfin_api_key"`（launchd 定时任务用这个）。
+
+### 仓库里有网盘的代码吗？我的 115 / 百度登录安全吗？
+
+没有。115 和百度网盘的接入只写成了经验文档 [cloud-drives.md](cloud-drives.md)，用的是第三方开源工具（p115client、BaiduPCS-Go），要你自己装、自己扫码登录。登录凭据只存在你自己机器上一个权限为 `600` 的文件里，不经过本仓库的任何代码。这些工具走的是网盘的网页接口，不是官方开放平台，有被限速、封号的风险，请求频率要放低。
